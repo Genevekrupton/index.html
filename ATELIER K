@@ -1,0 +1,1811 @@
+```html
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER K — Laboratoire de Parfumerie</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    // Настройка палитры и шрифтовой системы для аптекарско-лабораторной эстетики
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F5F0',
+            vellum: '#EFECE6',
+            vellumDark: '#E5E1D8',
+            ink: '#181816',
+            ash: '#5E5C57',
+            brass: '#8C6D46',
+            brassLight: '#A88960',
+            line: 'rgba(24, 24, 22, 0.14)'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Базовые стили и текстура чистой лабораторной бумаги */
+    body {
+      background-color: #F7F5F0;
+      color: #181816;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Тончайшая лабораторная сетка для Hero и акцентных областей */
+    .lab-grid {
+      background-image:
+        linear-gradient(to right, rgba(24, 24, 22, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 22, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Плавная смена содержимого при переключении аромата */
+    .fade-swap {
+      animation: fadeSwap 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSwap {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Деликатный скроллбар в оттенках бумаги */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F5F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(24, 24, 22, 0.22);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8C6D46;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-brass selection:text-paper">
+
+  <!-- ВЕРХНЯЯ НАВИГАЦИОННАЯ ПАНЕЛЬ -->
+  <header class="sticky top-0 z-40 border-b border-ink/15 bg-paper/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Логотип бренда -->
+      <a href="#top" class="group flex flex-col">
+        <span class="font-serif text-2xl font-semibold tracking-[0.16em] text-ink transition-colors group-hover:text-brass sm:text-[26px] leading-none">
+          ATELIER K
+        </span>
+        <span class="mt-1 font-mono text-[9px] uppercase tracking-[0.26em] text-ash">
+          LABORATOIRE DE PARFUMERIE
+        </span>
+      </a>
+
+      <!-- Навигация (десктоп) -->
+      <nav aria-label="Основная навигация" class="hidden items-center gap-7 text-xs font-medium uppercase tracking-[0.12em] text-ash lg:flex">
+        <a href="#collection" class="transition-colors hover:text-ink">Коллекция</a>
+        <a href="#collection" class="transition-colors hover:text-ink">Пирамида нот</a>
+        <a href="#selector" class="transition-colors hover:text-ink">Подбор аромата</a>
+        <a href="#philosophy" class="transition-colors hover:text-ink">Философия</a>
+        <a href="#order" class="transition-colors hover:text-ink">Заказ сэмпла</a>
+      </nav>
+
+      <!-- Кнопка набора пробников и мобильное меню -->
+      <div class="flex items-center gap-2.5">
+        <button
+          id="openDrawerBtn"
+          type="button"
+          class="inline-flex items-center gap-2.5 rounded-full border border-ink/25 bg-vellum px-4 py-2 text-xs font-medium tracking-wide text-ink transition-all hover:border-brass hover:bg-ink hover:text-paper"
+        >
+          <span class="hidden sm:inline">Набор сэмплов</span>
+          <span class="sm:hidden">Набор</span>
+          <span
+            id="cartBadge"
+            class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brass px-1.5 font-mono text-[11px] font-medium text-paper"
+          >
+            0
+          </span>
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Открыть меню навигации"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center rounded-full border border-ink/20 bg-paper p-2.5 text-ink transition-colors hover:border-brass lg:hidden"
+        >
+          <svg id="iconOpen" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="iconClose" class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobileMenu" class="hidden border-t border-ink/15 bg-vellum px-4 py-3 lg:hidden">
+      <div class="flex flex-col space-y-1 text-xs font-medium uppercase tracking-[0.12em]">
+        <a href="#collection" class="mobile-link rounded-lg px-3 py-2.5 text-ash transition-colors hover:bg-paper hover:text-ink">Коллекция</a>
+        <a href="#collection" class="mobile-link rounded-lg px-3 py-2.5 text-ash transition-colors hover:bg-paper hover:text-ink">Пирамида нот</a>
+        <a href="#selector" class="mobile-link rounded-lg px-3 py-2.5 text-ash transition-colors hover:bg-paper hover:text-ink">Подбор аромата</a>
+        <a href="#philosophy" class="mobile-link rounded-lg px-3 py-2.5 text-ash transition-colors hover:bg-paper hover:text-ink">Философия</a>
+        <a href="#order" class="mobile-link rounded-lg px-3 py-2.5 text-ash transition-colors hover:bg-paper hover:text-ink">Заказ сэмпла</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <section class="relative border-b border-ink/15 lab-grid">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
+        <!-- Левая колонка: манифест и кнопки -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-vellum/90 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ash">
+            <span class="h-1.5 w-1.5 rounded-full bg-brass"></span>
+            Формулы малых партий · Выдержка 42 дня
+          </div>
+
+          <h1 class="mt-6 font-serif text-4xl font-medium leading-[1.06] tracking-tight text-ink sm:text-6xl lg:text-[64px]">
+            Тишина чистого стекла и <span class="italic text-brass">точная архитектура</span> молекул.
+          </h1>
+
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-ash sm:text-lg">
+            ATELIER K — независимая парфюмерная лаборатория. Мы отказываемся от декоративного шума и перегруженных пирамид, оставляя только выверенные аккорды кожи, минералов, сухой бумаги и древесной коры.
+          </p>
+
+          <div class="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a
+              href="#collection"
+              class="inline-flex items-center justify-center rounded-full bg-ink px-7 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-paper transition-colors hover:bg-brass"
+            >
+              Исследовать коллекцию
+            </a>
+            <a
+              href="#selector"
+              class="inline-flex items-center justify-center rounded-full border border-ink/25 bg-vellum/80 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-brass hover:text-brass"
+            >
+              Подобрать формулу
+            </a>
+          </div>
+
+          <!-- Нижняя лабораторная строка показателей -->
+          <div class="mt-12 grid grid-cols-3 gap-4 border-t border-ink/15 pt-6 max-w-lg">
+            <div>
+              <div class="font-mono text-xs text-brass">18–26%</div>
+              <div class="mt-1 text-xs text-ash">Концентрация масел</div>
+            </div>
+            <div>
+              <div class="font-mono text-xs text-brass">42 ДНЯ</div>
+              <div class="mt-1 text-xs text-ash">Холодная мацерация</div>
+            </div>
+            <div>
+              <div class="font-mono text-xs text-brass">№ 01–04</div>
+              <div class="mt-1 text-xs text-ash">Базовый реестр</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: минималистичная SVG-иллюстрация аптекарского флакона -->
+        <div class="flex justify-center lg:col-span-5">
+          <div class="relative flex w-full max-w-sm flex-col items-center rounded-2xl border border-ink/15 bg-vellum/85 p-8 shadow-[0_20px_50px_rgba(24,24,22,0.05)]">
+            <!-- Угловые лабораторные метки -->
+            <div class="flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-widest text-ash">
+              <span>SPECIMEN // 50 ML</span>
+              <span>BATCH 26-A</span>
+            </div>
+
+            <!-- Векторный чертёж аптекарского флакона с этикеткой Atelier K -->
+            <svg
+              viewBox="0 0 260 350"
+              class="my-4 h-72 w-auto sm:h-80"
+              role="img"
+              aria-label="Аптекарский флакон ATELIER K"
+            >
+              <defs>
+                <linearGradient id="glassBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#E7E3DA" stop-opacity="0.75" />
+                  <stop offset="22%" stop-color="#FAF9F5" stop-opacity="0.95" />
+                  <stop offset="78%" stop-color="#EFECE4" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#DFDBD0" stop-opacity="0.8" />
+                </linearGradient>
+                <linearGradient id="liquidTint" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#C8B28E" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#8C6D46" stop-opacity="0.34" />
+                </linearGradient>
+              </defs>
+
+              <!-- Осевая чертёжная линия -->
+              <line x1="130" y1="12" x2="130" y2="338" stroke="#181816" stroke-opacity="0.1" stroke-dasharray="3 3" />
+
+              <!-- Крышка (матовый графит / бакелит) -->
+              <rect x="103" y="24" width="54" height="36" rx="3" fill="#181816" />
+              <line x1="103" y1="33" x2="157" y2="33" stroke="#F7F5F0" stroke-opacity="0.18" stroke-width="1" />
+              <line x1="103" y1="51" x2="157" y2="51" stroke="#F7F5F0" stroke-opacity="0.18" stroke-width="1" />
+
+              <!-- Латунное кольцо пульверизатора -->
+              <rect x="108" y="60" width="44" height="12" fill="#8C6D46" />
+              <rect x="112" y="72" width="36" height="12" fill="url(#glassBody)" stroke="#181816" stroke-opacity="0.35" stroke-width="1" />
+
+              <!-- Плечи и корпус аптекарского флакона -->
+              <path
+                d="M112 84 C112 96, 66 102, 66 126 L66 306 C66 315, 73 322, 82 322 L178 322 C187 322, 194 315, 194 306 L194 126 C194 102, 148 96, 148 84 Z"
+                fill="url(#glassBody)"
+                stroke="#181816"
+                stroke-opacity="0.45"
+                stroke-width="1.2"
+              />
+
+              <!-- Уровень парфюмерной композиции внутри -->
+              <path
+                d="M72 134 L188 134 L188 302 C188 309, 183 314, 176 314 L84 314 C77 314, 72 309, 72 302 Z"
+                fill="url(#liquidTint)"
+              />
+
+              <!-- Внутренняя трубка атомайзера -->
+              <line x1="130" y1="84" x2="130" y2="312" stroke="#181816" stroke-opacity="0.22" stroke-width="1.2" />
+
+              <!-- Стеклянное утолщённое дно -->
+              <rect x="72" y="304" width="116" height="10" rx="2" fill="#DFDBD0" fill-opacity="0.7" />
+
+              <!-- Бумажная лабораторная этикетка -->
+              <rect x="82" y="148" width="96" height="136" fill="#F7F5F0" stroke="#181816" stroke-opacity="0.3" stroke-width="0.9" />
+              <rect x="86" y="152" width="88" height="128" fill="none" stroke="#181816" stroke-opacity="0.14" stroke-width="0.7" />
+
+              <!-- Типографика на этикетке -->
+              <text x="130" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.6" fill="#8C6D46">
+                FORMULE N° 01
+              </text>
+              <text x="130" y="194" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="600" letter-spacing="1.5" fill="#181816">
+                ATELIER K
+              </text>
+              <line x1="96" y1="203" x2="164" y2="203" stroke="#181816" stroke-opacity="0.2" stroke-width="0.7" />
+              <text x="130" y="220" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="11.5" fill="#181816">
+                Verre &amp; Thé
+              </text>
+              <text x="130" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" letter-spacing="1" fill="#5E5C57">
+                EXTRAIT DE PARFUM
+              </text>
+              <line x1="96" y1="252" x2="164" y2="252" stroke="#181816" stroke-opacity="0.15" stroke-width="0.7" />
+              <text x="130" y="267" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.2" letter-spacing="1.2" fill="#5E5C57">
+                50 ML · 1.7 FL.OZ
+              </text>
+
+              <!-- Размерная выноска справа -->
+              <line x1="208" y1="126" x2="218" y2="126" stroke="#8C6D46" stroke-width="0.8" />
+              <line x1="213" y1="126" x2="213" y2="322" stroke="#8C6D46" stroke-width="0.8" />
+              <line x1="208" y1="322" x2="218" y2="322" stroke="#8C6D46" stroke-width="0.8" />
+              <text x="225" y="228" font-family="JetBrains Mono, monospace" font-size="7" fill="#8C6D46" transform="rotate(90 225 228)">
+                114 MM
+              </text>
+            </svg>
+
+            <div class="flex w-full items-center justify-between border-t border-ink/15 pt-3 font-mono text-[10px] text-ash">
+              <span>PROPYLENE FREE</span>
+              <span class="text-brass">COMPOUNDED IN LAB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ИНТЕРАКТИВНАЯ ПИРАМИДА НОТ И КОЛЛЕКЦИЯ -->
+    <section id="collection" class="border-b border-ink/15 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Заголовок раздела -->
+        <div class="flex flex-col justify-between gap-4 border-b border-ink/15 pb-8 md:flex-row md:items-end">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-brass">01 / РЕЕСТР КОМПОЗИЦИЙ</span>
+            <h2 class="mt-2 font-serif text-3xl font-medium tracking-tight text-ink sm:text-5xl">
+              Пирамида нот и коллекция
+            </h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-ash">
+            Выберите формулу из каталога лаборатории, чтобы изучить раскрытие по уровням и нажать на любую ноту для чтения её ольфакторного профиля.
+          </p>
+        </div>
+
+        <!-- Переключатель 4 композиций -->
+        <div
+          id="perfumeTabs"
+          role="tablist"
+          aria-label="Выбор парфюмерной композиции"
+          class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        ></div>
+
+        <!-- Основная карточка выбранной формулы -->
+        <div
+          id="formulaCard"
+          class="mt-8 rounded-2xl border border-ink/15 bg-vellum p-6 sm:p-8 lg:p-10 shadow-[0_14px_40px_rgba(24,24,22,0.04)]"
+        >
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <!-- Левая половина: паспорт аромата -->
+            <div class="flex flex-col justify-between lg:col-span-5 lg:border-r lg:border-ink/15 lg:pr-8">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ink/15 pb-4">
+                  <span id="formulaCode" class="font-mono text-xs font-medium uppercase tracking-widest text-brass">
+                    FORMULE NO. 01
+                  </span>
+                  <span id="formulaConcentration" class="rounded-full border border-ink/20 bg-paper px-3 py-1 font-mono text-[11px] text-ink">
+                    Extrait de Parfum · 24%
+                  </span>
+                </div>
+
+                <h3 id="formulaName" class="mt-5 font-serif text-3xl font-semibold tracking-wide text-ink sm:text-4xl">
+                  VERRE &amp; THÉ
+                </h3>
+                <p id="formulaSubtitle" class="mt-1 font-serif text-lg italic text-brass">
+                  Холодный белый чай, влажное стекло и бергамот
+                </p>
+
+                <p id="formulaDesc" class="mt-5 text-sm leading-relaxed text-ash sm:text-[15px]"></p>
+
+                <!-- Характеристики стойкости, шлейфа и партии -->
+                <div class="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-ink/15 bg-paper p-4">
+                  <div>
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-ash">Стойкость</div>
+                    <div id="formulaLongevity" class="mt-1 text-sm font-medium text-ink">10–12 часов</div>
+                  </div>
+                  <div>
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-ash">Шлейф</div>
+                    <div id="formulaSillage" class="mt-1 text-sm font-medium text-ink">Камерный, прозрачный</div>
+                  </div>
+                  <div class="border-t border-ink/10 pt-3">
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-ash">Партия / Выдержка</div>
+                    <div id="formulaBatch" class="mt-1 font-mono text-xs text-ink">LOT 01-A · 42 дня</div>
+                  </div>
+                  <div class="border-t border-ink/10 pt-3">
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-ash">Стоимость</div>
+                    <div id="formulaPrices" class="mt-1 font-mono text-xs text-ink">950 ₽ / 14 800 ₽</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Кнопки добавления в набор сэмплов или выбора полноразмерного флакона -->
+              <div class="mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <button
+                  id="addSampleBtn"
+                  type="button"
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3.5 text-xs font-medium uppercase tracking-[0.12em] text-paper transition-colors hover:bg-brass"
+                >
+                  <span>Добавить в набор сэмплов (2 мл)</span>
+                  <span class="font-mono text-[11px] opacity-80">· 950 ₽</span>
+                </button>
+                <button
+                  id="selectBottleBtn"
+                  type="button"
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ink/25 bg-paper px-5 py-3.5 text-xs font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:border-brass hover:text-brass"
+                >
+                  <span>Выбрать флакон 50 мл</span>
+                  <span id="bottleBtnPrice" class="font-mono text-[11px] text-ash">· 14 800 ₽</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Правая половина: интерактивная 3-уровневая пирамида нот -->
+            <div class="flex flex-col justify-between lg:col-span-7">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs uppercase tracking-[0.16em] text-ash">
+                    Ольфакторная архитектура
+                  </span>
+                  <span class="font-mono text-[11px] text-brass">
+                    Нажмите на ноту для разбора
+                  </span>
+                </div>
+
+                <!-- Три уровня пирамиды -->
+                <div class="mt-5 space-y-4">
+                  <!-- Верхние ноты -->
+                  <div class="rounded-xl border border-ink/15 bg-paper p-4 sm:p-5">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-[11px] font-medium uppercase tracking-widest text-brass">
+                        I. Верхние ноты · 0–25 мин
+                      </span>
+                      <span class="font-mono text-[10px] text-ash">Первый вдох</span>
+                    </div>
+                    <div id="topNotesContainer" class="mt-3 flex flex-wrap gap-2"></div>
+                  </div>
+
+                  <!-- Ноты сердца -->
+                  <div class="rounded-xl border border-ink/15 bg-paper p-4 sm:p-5">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-[11px] font-medium uppercase tracking-widest text-brass">
+                        II. Ноты сердца · 25 мин – 4 ч
+                      </span>
+                      <span class="font-mono text-[10px] text-ash">Ядро композиции</span>
+                    </div>
+                    <div id="heartNotesContainer" class="mt-3 flex flex-wrap gap-2"></div>
+                  </div>
+
+                  <!-- Базовые ноты -->
+                  <div class="rounded-xl border border-ink/15 bg-paper p-4 sm:p-5">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-[11px] font-medium uppercase tracking-widest text-brass">
+                        III. Базовые ноты · 4–12+ ч
+                      </span>
+                      <span class="font-mono text-[10px] text-ash">Фиксация на коже</span>
+                    </div>
+                    <div id="baseNotesContainer" class="mt-3 flex flex-wrap gap-2"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Карточка-инспектор выбранной ноты -->
+              <div
+                id="noteInspector"
+                class="mt-6 rounded-xl border border-brass/40 bg-paper p-5 transition-all"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="h-2 w-2 rounded-full bg-brass"></span>
+                    <span id="inspectorNoteTitle" class="font-serif text-xl font-semibold text-ink">
+                      Лист белого чая
+                    </span>
+                  </div>
+                  <span id="inspectorNoteTier" class="font-mono text-[11px] uppercase tracking-wider text-brass">
+                    Верхняя нота
+                  </span>
+                </div>
+                <p id="inspectorNoteRole" class="mt-2 text-sm leading-relaxed text-ash"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ИНТЕРАКТИВНЫЙ ПОДБОР АРОМАТА ПОД НАСТРОЕНИЕ И ВРЕМЯ СУТОК -->
+    <section id="selector" class="border-b border-ink/15 bg-vellum/55 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-brass">02 / ОЛЬФАКТОРНЫЙ НАВИГАТОР</span>
+          <h2 class="mt-2 font-serif text-3xl font-medium tracking-tight text-ink sm:text-5xl">
+            Подбор формулы по состоянию
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-ash sm:text-base">
+            Укажите время суток и желаемое настроение — алгоритм лаборатории сопоставит параметры с плотностью и характером наших композиций.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <!-- Панель фильтров -->
+          <div class="space-y-7 rounded-2xl border border-ink/15 bg-paper p-6 sm:p-8 lg:col-span-7">
+            <!-- Время суток -->
+            <div>
+              <label class="block font-mono text-xs uppercase tracking-widest text-ash">
+                01. Время суток
+              </label>
+              <div id="timeFilterGroup" class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                <button type="button" data-time="morning" class="time-pill rounded-xl border border-ink bg-ink px-3.5 py-3 text-xs font-medium text-paper transition-all">
+                  Утро
+                </button>
+                <button type="button" data-time="day" class="time-pill rounded-xl border border-ink/20 bg-vellum/70 px-3.5 py-3 text-xs font-medium text-ink transition-all hover:border-brass">
+                  День
+                </button>
+                <button type="button" data-time="evening" class="time-pill rounded-xl border border-ink/20 bg-vellum/70 px-3.5 py-3 text-xs font-medium text-ink transition-all hover:border-brass">
+                  Вечер
+                </button>
+                <button type="button" data-time="night" class="time-pill rounded-xl border border-ink/20 bg-vellum/70 px-3.5 py-3 text-xs font-medium text-ink transition-all hover:border-brass">
+                  Ночь
+                </button>
+              </div>
+            </div>
+
+            <!-- Настроение -->
+            <div>
+              <label class="block font-mono text-xs uppercase tracking-widest text-ash">
+                02. Настроение и фактура
+              </label>
+              <div id="moodFilterGroup" class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <button type="button" data-mood="fresh" class="mood-pill rounded-xl border border-ink bg-ink px-4 py-3.5 text-left text-xs font-medium text-paper transition-all">
+                  <span class="block font-semibold">Свежесть и воздух</span>
+                  <span class="mt-0.5 block opacity-75">Прозрачность, роса, чистое стекло</span>
+                </button>
+                <button type="button" data-mood="calm" class="mood-pill rounded-xl border border-ink/20 bg-vellum/70 px-4 py-3.5 text-left text-xs font-medium text-ink transition-all hover:border-brass">
+                  <span class="block font-semibold">Спокойствие и бумага</span>
+                  <span class="mt-0.5 block text-ash">Тёплый пергамент, тишина библиотеки</span>
+                </button>
+                <button type="button" data-mood="wood" class="mood-pill rounded-xl border border-ink/20 bg-vellum/70 px-4 py-3.5 text-left text-xs font-medium text-ink transition-all hover:border-brass">
+                  <span class="block font-semibold">Глубина и дерево</span>
+                  <span class="mt-0.5 block text-ash">Сухой кедр, минералы, строгий баланс</span>
+                </button>
+                <button type="button" data-mood="spice" class="mood-pill rounded-xl border border-ink/20 bg-vellum/70 px-4 py-3.5 text-left text-xs font-medium text-ink transition-all hover:border-brass">
+                  <span class="block font-semibold">Интрига и специи</span>
+                  <span class="mt-0.5 block text-ash">Тлеющая смола, кардамон, тёмный акцент</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Карточка рекомендации -->
+          <div class="flex flex-col justify-between rounded-2xl border border-brass/40 bg-paper p-6 sm:p-8 lg:col-span-5">
+            <div>
+              <div class="flex items-center justify-between border-b border-ink/15 pb-3">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-brass">
+                  Рекомендация лаборатории
+                </span>
+                <span id="matchScore" class="font-mono text-xs text-ink">Совпадение 98%</span>
+              </div>
+
+              <div class="mt-5 font-mono text-xs text-ash" id="recCode">FORMULE NO. 01</div>
+              <h3 id="recTitle" class="mt-1 font-serif text-3xl font-semibold text-ink">
+                VERRE &amp; THÉ
+              </h3>
+              <p id="recSubtitle" class="mt-1 font-serif text-base italic text-brass">
+                Холодный белый чай, влажное стекло и бергамот
+              </p>
+
+              <p id="recReason" class="mt-4 text-sm leading-relaxed text-ash"></p>
+
+              <div id="recKeyNotes" class="mt-5 flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="mt-7 flex flex-col gap-2.5 border-t border-ink/15 pt-5 sm:flex-row">
+              <button
+                id="goToRecommendedBtn"
+                type="button"
+                class="inline-flex flex-1 items-center justify-center rounded-full bg-ink px-5 py-3 text-xs font-medium uppercase tracking-[0.12em] text-paper transition-colors hover:bg-brass"
+              >
+                Открыть пирамиду
+              </button>
+              <button
+                id="addRecommendedSampleBtn"
+                type="button"
+                class="inline-flex items-center justify-center rounded-full border border-ink/25 bg-vellum px-4 py-3 text-xs font-medium uppercase tracking-[0.1em] text-ink transition-colors hover:border-brass hover:text-brass"
+              >
+                + Сэмпл 2 мл
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ФИЛОСОФИЯ И РЕЦЕПТУРА -->
+    <section id="philosophy" class="border-b border-ink/15 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 border-b border-ink/15 pb-8 md:flex-row md:items-end">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-brass">03 / МЕТОДОЛОГИЯ</span>
+            <h2 class="mt-2 font-serif text-3xl font-medium tracking-tight text-ink sm:text-5xl">
+              Философия и рецептура
+            </h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-ash">
+            Три неизменных правила нашей мастерской, определяющие характер каждого миллилитра.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Блок 01 -->
+          <article class="rounded-2xl border border-ink/15 bg-vellum p-6 sm:p-8">
+            <div class="flex items-center justify-between border-b border-ink/15 pb-4">
+              <span class="font-mono text-sm font-medium text-brass">01.</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-ash">42 DAYS MATURATION</span>
+            </div>
+            <h3 class="mt-5 font-serif text-2xl font-semibold text-ink">
+              Мацерация 6 недель
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ash">
+              После смешивания концентрат выдерживается в тёмном стекле при стабильной температуре 16 °C ровно 42 дня. За это время спиртовая основа и душистые вещества связываются в единое целое без резкого старта.
+            </p>
+          </article>
+
+          <!-- Блок 02 -->
+          <article class="rounded-2xl border border-ink/15 bg-vellum p-6 sm:p-8">
+            <div class="flex items-center justify-between border-b border-ink/15 pb-4">
+              <span class="font-mono text-sm font-medium text-brass">02.</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-ash">OPEN FORMULA</span>
+            </div>
+            <h3 class="mt-5 font-serif text-2xl font-semibold text-ink">
+              Лабораторная прозрачность состава
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ash">
+              Мы указываем точный процент концентрации, номер партии и роль каждого компонента. В формулах нет красителей и маскирующих синтетических усилителей — только чистая ольфакторная структура.
+            </p>
+          </article>
+
+          <!-- Блок 03 -->
+          <article class="rounded-2xl border border-ink/15 bg-vellum p-6 sm:p-8">
+            <div class="flex items-center justify-between border-b border-ink/15 pb-4">
+              <span class="font-mono text-sm font-medium text-brass">03.</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-ash">APOTHECARY GLASS</span>
+            </div>
+            <h3 class="mt-5 font-serif text-2xl font-semibold text-ink">
+              Стекло и минимализм
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ash">
+              Тяжёлые аптекарские флаконы защищают композицию от ультрафиолета и пригодны для повторной заправки. Хлопковая этикетка заполняется вручную в день розлива вашей партии.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. КОНСТРУКТОР DISCOVERY SET И ФОРМА ЗАКАЗА -->
+    <section id="order" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-brass">04 / ОФОРМЛЕНИЕ РЕЦЕПТА</span>
+          <h2 class="mt-2 font-serif text-3xl font-medium tracking-tight text-ink sm:text-5xl">
+            Конструктор Discovery Set и заказ
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-ash sm:text-base">
+            Соберите персональный сет из 3 пробников по 2 мл, чтобы разносить ароматы на коже в разное время дня, или оформите полноразмерный флакон 50 мл.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <!-- Левая колонка: управление составом набора / выбором формата -->
+          <div class="space-y-6 rounded-2xl border border-ink/15 bg-vellum p-6 sm:p-8 lg:col-span-6">
+            <!-- Переключатель формата заказа -->
+            <div>
+              <div class="font-mono text-xs uppercase tracking-widest text-ash">Шаг 1. Выберите формат</div>
+              <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <button
+                  id="formatSetBtn"
+                  type="button"
+                  class="rounded-xl border border-ink bg-ink p-4 text-left text-paper transition-all"
+                >
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span>DISCOVERY SET</span>
+                    <span>2 600 ₽</span>
+                  </div>
+                  <div class="mt-1.5 font-serif text-lg font-medium">Набор 3 × 2 мл</div>
+                  <div class="mt-0.5 text-xs opacity-75">3 фиолки со спреем в бумажном пенале</div>
+                </button>
+
+                <button
+                  id="formatBottleBtn"
+                  type="button"
+                  class="rounded-xl border border-ink/20 bg-paper p-4 text-left text-ink transition-all hover:border-brass"
+                >
+                  <div class="flex items-center justify-between font-mono text-xs text-brass">
+                    <span>FULL BOTTLE</span>
+                    <span id="formatBottlePriceLabel">14 800 ₽</span>
+                  </div>
+                  <div class="mt-1.5 font-serif text-lg font-medium">Флакон 50 мл</div>
+                  <div class="mt-0.5 text-xs text-ash">Аптекарское стекло + 1 сэмпл в подарок</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Блок для Discovery Set (3 слота) -->
+            <div id="discoverySetConfigurator" class="space-y-4 border-t border-ink/15 pt-5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase tracking-widest text-ash">
+                  Шаг 2. Состав сета (<span id="setCountText">0</span> / 3)
+                </span>
+                <button
+                  id="fillDefaultSetBtn"
+                  type="button"
+                  class="font-mono text-[11px] text-brass underline underline-offset-4 hover:text-ink"
+                >
+                  Заполнить хитами
+                </button>
+              </div>
+
+              <!-- 3 визуальных слота под фиолки -->
+              <div id="setSlotsContainer" class="grid grid-cols-1 gap-2.5 sm:grid-cols-3"></div>
+
+              <!-- Быстрое добавление в сет -->
+              <div class="pt-1">
+                <div class="font-mono text-[11px] text-ash">Добавить композицию в набор:</div>
+                <div id="quickAddSampleList" class="mt-2 flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+
+            <!-- Блок для полноразмерного флакона 50 мл -->
+            <div id="fullBottleConfigurator" class="hidden space-y-4 border-t border-ink/15 pt-5">
+              <div class="font-mono text-xs uppercase tracking-widest text-ash">
+                Шаг 2. Выберите композицию для флакона 50 мл
+              </div>
+              <div id="bottleChoiceList" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+            </div>
+
+            <!-- Итоговая сводка стоимости -->
+            <div class="flex items-center justify-between rounded-xl border border-ink/15 bg-paper px-4 py-3.5">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-ash">Итого к рецепту</div>
+                <div id="orderSummaryLabel" class="mt-0.5 text-sm font-medium text-ink">
+                  Discovery Set (3 × 2 мл)
+                </div>
+              </div>
+              <div id="orderTotalPrice" class="font-mono text-lg font-medium text-brass">
+                2 600 ₽
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая колонка: форма контактов и лабораторная квитанция -->
+          <div class="rounded-2xl border border-ink/15 bg-vellum p-6 sm:p-8 lg:col-span-6">
+            <form id="labOrderForm" novalidate class="space-y-5">
+              <div class="font-mono text-xs uppercase tracking-widest text-ash">
+                Шаг 3. Данные для маркировки этикетки и связи
+              </div>
+
+              <div>
+                <label for="customerName" class="block text-xs font-medium uppercase tracking-wider text-ink">
+                  Имя получателя <span class="text-brass">*</span>
+                </label>
+                <input
+                  id="customerName"
+                  type="text"
+                  placeholder="Например: Кирилл"
+                  class="mt-2 w-full rounded-xl border border-ink/20 bg-paper px-4 py-3 text-sm text-ink placeholder-ash/60 focus:border-brass focus:outline-none transition-colors"
+                />
+                <p id="errCustomerName" class="mt-1.5 hidden text-xs text-red-700">
+                  Укажите ваше имя (минимум 2 символа).
+                </p>
+              </div>
+
+              <div>
+                <label for="customerContact" class="block text-xs font-medium uppercase tracking-wider text-ink">
+                  Telegram или телефон <span class="text-brass">*</span>
+                </label>
+                <input
+                  id="customerContact"
+                  type="text"
+                  placeholder="@username или +7 (999) 000-00-00"
+                  class="mt-2 w-full rounded-xl border border-ink/20 bg-paper px-4 py-3 text-sm text-ink placeholder-ash/60 focus:border-brass focus:outline-none transition-colors"
+                />
+                <p id="errCustomerContact" class="mt-1.5 hidden text-xs text-red-700">
+                  Введите корректный ник в Telegram или номер телефона.
+                </p>
+              </div>
+
+              <div>
+                <label for="customerNote" class="block text-xs font-medium uppercase tracking-wider text-ink">
+                  Комментарий к розливу (необязательно)
+                </label>
+                <textarea
+                  id="customerNote"
+                  rows="3"
+                  placeholder="Пожелания по доставке или подписи на этикетке..."
+                  class="mt-2 w-full rounded-xl border border-ink/20 bg-paper px-4 py-3 text-sm text-ink placeholder-ash/60 focus:border-brass focus:outline-none transition-colors"
+                ></textarea>
+              </div>
+
+              <p id="errSetIncomplete" class="hidden rounded-lg border border-red-800/25 bg-red-50/70 px-3.5 py-2.5 text-xs text-red-800">
+                Для заказа Discovery Set выберите все 3 пробника в левой панели.
+              </p>
+
+              <button
+                type="submit"
+                class="w-full rounded-full bg-ink px-6 py-4 text-xs font-medium uppercase tracking-[0.15em] text-paper transition-colors hover:bg-brass"
+              >
+                Выписать рецепт и оформить заказ
+              </button>
+            </form>
+
+            <!-- Лабораторная квитанция после успешной отправки -->
+            <div id="receiptCard" class="hidden rounded-xl border border-ink/25 bg-paper p-6">
+              <div class="flex items-start justify-between border-b border-dashed border-ink/25 pb-4">
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-brass">
+                    ATELIER K · LAB RECEIPT
+                  </div>
+                  <h3 id="receiptNumber" class="mt-1 font-serif text-2xl font-semibold text-ink">
+                    РЕЦЕПТ № AK-2048
+                  </h3>
+                </div>
+                <span class="rounded-full border border-brass/50 bg-vellum px-3 py-1 font-mono text-[10px] uppercase text-brass">
+                  Принято в розлив
+                </span>
+              </div>
+
+              <div class="mt-4 space-y-2.5 font-mono text-xs text-ink">
+                <div class="flex justify-between gap-4">
+                  <span class="text-ash">ПОЛУЧАТЕЛЬ:</span>
+                  <span id="receiptName" class="text-right font-medium"></span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span class="text-ash">КОНТАКТ:</span>
+                  <span id="receiptContact" class="text-right font-medium"></span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span class="text-ash">ФОРМАТ:</span>
+                  <span id="receiptFormat" class="text-right font-medium"></span>
+                </div>
+                <div class="border-t border-dashed border-ink/20 pt-2.5">
+                  <span class="text-ash">СОСТАВ ФОРМУЛ:</span>
+                  <ul id="receiptItems" class="mt-1.5 space-y-1 text-ink"></ul>
+                </div>
+                <div id="receiptNoteRow" class="hidden border-t border-dashed border-ink/20 pt-2.5">
+                  <span class="text-ash">ПРИМЕЧАНИЕ:</span>
+                  <p id="receiptNote" class="mt-1 text-ink"></p>
+                </div>
+                <div class="flex justify-between border-t border-ink/20 pt-3 text-sm font-semibold">
+                  <span>ИТОГО:</span>
+                  <span id="receiptTotal" class="text-brass"></span>
+                </div>
+              </div>
+
+              <button
+                id="newReceiptBtn"
+                type="button"
+                class="mt-6 w-full rounded-full border border-ink/25 bg-vellum py-2.5 font-mono text-[11px] uppercase tracking-widest text-ink transition-colors hover:border-brass hover:text-brass"
+              >
+                Оформить новый рецепт
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="border-t border-ink/15 bg-vellum py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div>
+        <div class="font-serif text-xl font-semibold tracking-[0.16em] text-ink">ATELIER K</div>
+        <div class="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ash">
+          LABORATOIRE DE PARFUMERIE · BATCH COMPOUNDING
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-6 font-mono text-[11px] uppercase tracking-wider text-ash">
+        <a href="#collection" class="hover:text-ink transition-colors">Коллекция</a>
+        <a href="#selector" class="hover:text-ink transition-colors">Подбор</a>
+        <a href="#philosophy" class="hover:text-ink transition-colors">Философия</a>
+        <a href="#order" class="hover:text-ink transition-colors">Discovery Set</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ВЫДВИЖНАЯ ПАНЕЛЬ НАБОРА ПРОБНИКОВ (DRAWER) -->
+  <div
+    id="sampleDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerHeading"
+    class="fixed inset-0 z-50 hidden justify-end bg-ink/40 backdrop-blur-xs"
+  >
+    <div class="flex h-full w-full max-w-md flex-col justify-between border-l border-ink/20 bg-paper p-6 shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between border-b border-ink/15 pb-4">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-brass">DISCOVERY SET · 3 × 2 ML</span>
+            <h3 id="drawerHeading" class="font-serif text-2xl font-semibold text-ink">Ваш набор пробников</h3>
+          </div>
+          <button
+            id="closeDrawerBtn"
+            type="button"
+            aria-label="Закрыть панель набора"
+            class="rounded-full border border-ink/20 p-2 text-ink transition-colors hover:border-brass hover:text-brass"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="mt-3 text-xs leading-relaxed text-ash">
+          Добавьте до 3 композиций из коллекции. Если набор заполнен, новый аромат заменит самую раннюю позицию.
+        </p>
+
+        <div id="drawerSlotsList" class="mt-5 space-y-3"></div>
+      </div>
+
+      <div class="border-t border-ink/15 pt-4">
+        <div class="flex items-center justify-between font-mono text-xs">
+          <span class="text-ash">СТОИМОСТЬ НАБОРА (3 × 2 МЛ)</span>
+          <span class="text-base font-medium text-ink">2 600 ₽</span>
+        </div>
+        <a
+          id="drawerProceedBtn"
+          href="#order"
+          class="mt-4 inline-flex w-full items-center justify-center rounded-full bg-ink px-5 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-paper transition-colors hover:bg-brass"
+        >
+          Перейти к оформлению рецепта
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 transition-all duration-300"
+  >
+    <div class="rounded-full border border-brass/50 bg-ink px-5 py-3 font-mono text-xs text-paper shadow-lg">
+      <span id="toastMessage">Аромат добавлен в набор</span>
+    </div>
+  </div>
+
+  <script>
+    // Полная база 4 фирменных композиций ATELIER K
+    const perfumes = [
+      {
+        id: 'verre-the',
+        code: 'NO. 01',
+        fullCode: 'FORMULE NO. 01',
+        name: 'VERRE & THÉ',
+        subtitle: 'Холодный белый чай, влажное стекло и бергамот',
+        concentration: 'Extrait de Parfum · 22%',
+        longevity: '9–11 часов',
+        sillage: 'Камерный, прозрачный',
+        batch: 'LOT 01-A · 42 дня',
+        samplePrice: 950,
+        bottlePrice: 14800,
+        description:
+          'Аромат утреннего лабораторного кабинета после проветривания: прохлада толстого стекла, терпкий настой белого чая байхао и искристая цедра калабрийского бергамота на чистой мускусной подложке.',
+        pyramid: {
+          top: [
+            {
+              name: 'Лист белого чая',
+              role: 'Задаёт сухой, слегка терпкий и медитативный старт без сладкой фруктовости.'
+            },
+            {
+              name: 'Калабрийский бергамот',
+              role: 'Привносит прозрачную цитрусовую искру и ощущение прохладного утреннего воздуха.'
+            },
+            {
+              name: 'Альдегиды росы',
+              role: 'Формируют чистый «стеклянный» контур, расширяя пространство вокруг композиции.'
+            }
+          ],
+          heart: [
+            {
+              name: 'Инжирный лист',
+              role: 'Добавляет зелёную молочную горчинку и живую ботаническую фактуру в сердце.'
+            },
+            {
+              name: 'Корень ириса',
+              role: 'Смягчает переход от цитрусов к базе прохладной пудрово-минеральной дымкой.'
+            }
+          ],
+          base: [
+            {
+              name: 'Белый мускус',
+              role: 'Фиксирует композицию на коже, создавая эффект чистой хлопковой ткани.'
+            },
+            {
+              name: 'Светлый ветивер',
+              role: 'Даёт сухой травянисто-древесный каркас и удерживает свежесть до 11 часов.'
+            }
+          ]
+        }
+      },
+      {
+        id: 'papier-brule',
+        code: 'NO. 02',
+        fullCode: 'FORMULE NO. 02',
+        name: 'PAPIER BRÛLÉ',
+        subtitle: 'Сухой пергамент, тлеющий сандал и чёрный кардамон',
+        concentration: 'Extrait de Parfum · 25%',
+        longevity: '12–14 часов',
+        sillage: 'Умеренный, обволакивающий',
+        batch: 'LOT 02-C · 42 дня',
+        samplePrice: 950,
+        bottlePrice: 15600,
+        description:
+          'Запах архивных листов хлопковой бумаги, разогретых на солнце, с тонкой струйкой благовонного дыма и пряным кардамоном. Спокойная, интеллектуальная композиция с бархатным шлейфом.',
+        pyramid: {
+          top: [
+            {
+              name: 'Чёрный кардамон',
+              role: 'Открывает формулу прохладной смолисто-пряной остротой с лёгким дымным оттенком.'
+            },
+            {
+              name: 'Розовый перец',
+              role: 'Подсвечивает верхний аккорд сухим перечным теплом без тяжести.'
+            }
+          ],
+          heart: [
+            {
+              name: 'Аккорд хлопковой бумаги',
+              role: 'Центральная нота формулы: сухой, слегка крахмалистый и тёплый аромат свежих листов.'
+            },
+            {
+              name: 'Папирус',
+              role: 'Углубляет бумажную тему древесно-травянистыми нюансами старого переплёта.'
+            },
+            {
+              name: 'Ладан Сомали',
+              role: 'Даёт прозрачный минеральный дымок без церковной сладости.'
+            }
+          ],
+          base: [
+            {
+              name: 'Австралийский сандал',
+              role: 'Формирует сливочно-древесную опору, которая мягко согревается на коже.'
+            },
+            {
+              name: 'Бензоин Сиам',
+              role: 'Округляет края дыма едва уловимой бальзамической теплотой.'
+            }
+          ]
+        }
+      },
+      {
+        id: 'pluie-minerale',
+        code: 'NO. 03',
+        fullCode: 'FORMULE NO. 03',
+        name: 'PLUIE MINÉRALE',
+        subtitle: 'Мокрый сланец, озон и холодный можжевельник',
+        concentration: 'Eau de Parfum Intense · 20%',
+        longevity: '8–10 часов',
+        sillage: 'Свежий, графичный',
+        batch: 'LOT 03-B · 42 дня',
+        samplePrice: 950,
+        bottlePrice: 14200,
+        description:
+          'Первые капли дождя на тёплом сером сланце и хвойных иглах. Минеральная, строго выверенная формула с кристальным характером можжевеловой ягоды и влажного камня.',
+        pyramid: {
+          top: [
+            {
+              name: 'Ягоды можжевельника',
+              role: 'Создают хрустящий хвойно-джиновый старт с чистым прохладным звучанием.'
+            },
+            {
+              name: 'Лист фиалки',
+              role: 'Придаёт композиции акварельную зелень и лёгкий металлический отблеск.'
+            }
+          ],
+          heart: [
+            {
+              name: 'Мокрый сланец (геосмин)',
+              role: 'Воссоздаёт достоверный запах влажного камня и грозового воздуха.'
+            },
+            {
+              name: 'Шалфей мускатный',
+              role: 'Связывает минеральный аккорд с травянистой прохладой серебристого листа.'
+            }
+          ],
+          base: [
+            {
+              name: 'Серая амбра (Амброксан)',
+              role: 'Отвечает за солоноватый морской воздух и длинную диффузию шлейфа.'
+            },
+            {
+              name: 'Дубовый мох',
+              role: 'Заземляет композицию строгой лесной прохладой в финале.'
+            }
+          ]
+        }
+      },
+      {
+        id: 'cedre-blanc',
+        code: 'NO. 04',
+        fullCode: 'FORMULE NO. 04',
+        name: 'CÈDRE BLANC',
+        subtitle: 'Светлая стружка кедра, замша и сухая амбра',
+        concentration: 'Extrait de Parfum · 26%',
+        longevity: '12–16 часов',
+        sillage: 'Глубокий, структурный',
+        batch: 'LOT 04-A · 42 дня',
+        samplePrice: 950,
+        bottlePrice: 16200,
+        description:
+          'Архитектурный древесно-кожаный аромат: свежеструганный атласский кедр, тонкая белая замша и сухая амбра. Максимальная концентрация масел для вечера и прохладного воздуха.',
+        pyramid: {
+          top: [
+            {
+              name: 'Кипарис',
+              role: 'Задаёт строгий хвойно-смолистый вектор с первых секунд нанесения.'
+            },
+            {
+              name: 'Семена амбретты',
+              role: 'Добавляют тонкий орехово-мускусный оттенок и природную мягкость.'
+            }
+          ],
+          heart: [
+            {
+              name: 'Атласский кедр',
+              role: 'Сердце формулы: сухая, благородная древесина без сладких смол.'
+            },
+            {
+              name: 'Тонкая замша',
+              role: 'Придаёт тактильную бархатистость и связывает дерево с тёплой кожей.'
+            }
+          ],
+          base: [
+            {
+              name: 'Сухая амбра',
+              role: 'Формирует тёплый янтарный каркас с высокой стойкостью.'
+            },
+            {
+              name: 'Гваяковое дерево',
+              role: 'Оставляет лёгкий бальзамически-дымный след на протяжении всего вечера.'
+            }
+          ]
+        }
+      }
+    ];
+
+    // Матрица рекомендаций для ольфакторного навигатора (время суток + настроение)
+    const recommendationMatrix = {
+      'morning-fresh': {
+        perfumeId: 'verre-the',
+        match: '99%',
+        reason: 'Утром рецепторы наиболее восприимчивы к чистым молекулам. Бергамот и лист белого чая в NO. 01 пробуждают без резкости и идеально звучат в прохладном утреннем воздухе.'
+      },
+      'morning-calm': {
+        perfumeId: 'papier-brule',
+        match: '94%',
+        reason: 'Если утро начинается с книг, заметок и сосредоточенной работы, аккорд хлопковой бумаги и сандала в NO. 02 создаст ровный, медитативный фон.'
+      },
+      'morning-wood': {
+        perfumeId: 'pluie-minerale',
+        match: '92%',
+        reason: 'Можжевельник и мокрый сланец в NO. 03 дают бодрящую древесно-минеральную структуру, которая не перегружает в первой половине дня.'
+      },
+      'morning-spice': {
+        perfumeId: 'papier-brule',
+        match: '91%',
+        reason: 'Чёрный кардамон в верхних нотах NO. 02 даёт деликатный пряный тонус, сохраняя сдержанную чистоту утренней композиции.'
+      },
+      'day-fresh': {
+        perfumeId: 'pluie-minerale',
+        match: '98%',
+        reason: 'Днём в динамике города NO. 03 раскрывается прохладным озоном, шалфеем и влажным камнем, сохраняя ощущение свежести до вечера.'
+      },
+      'day-calm': {
+        perfumeId: 'verre-the',
+        match: '96%',
+        reason: 'Камерный шлейф NO. 01 с белым чаем и ирисом не утомляет в течение рабочего дня и деликатно держится близко к коже.'
+      },
+      'day-wood': {
+        perfumeId: 'cedre-blanc',
+        match: '95%',
+        reason: 'Сухой атласский кедр и кипарис в NO. 04 звучат собранно и графично, подчёркивая строгий дневной ритм.'
+      },
+      'day-spice': {
+        perfumeId: 'papier-brule',
+        match: '94%',
+        reason: 'Сочетание розового перца, папируса и ладана в NO. 02 создаёт интригующий интеллектуальный шлейф без излишней тяжести для дня.'
+      },
+      'evening-fresh': {
+        perfumeId: 'pluie-minerale',
+        match: '93%',
+        reason: 'Вечерняя прохлада усиливает звучание можжевельника и серой амбры в NO. 03, делая шлейф более объёмным и кристальным.'
+      },
+      'evening-calm': {
+        perfumeId: 'papier-brule',
+        match: '98%',
+        reason: 'Вечером сандал и бензоин в NO. 02 согреваются на коже, превращая сухую бумагу и ладан в мягкий, умиротворяющий кокон.'
+      },
+      'evening-wood': {
+        perfumeId: 'cedre-blanc',
+        match: '99%',
+        reason: 'Максимальная концентрация 26%, тонкая замша и атласский кедр в NO. 04 созданы для вечернего света и длительного раскрытия.'
+      },
+      'evening-spice': {
+        perfumeId: 'papier-brule',
+        match: '97%',
+        reason: 'Тлеющий сандал, ладан Сомали и чёрный кардамон в NO. 02 задают глубокий, загадочный вечерний характер.'
+      },
+      'night-fresh': {
+        perfumeId: 'verre-the',
+        match: '92%',
+        reason: 'Для ночной тишины и чистой прохлады подойдут альдегиды росы и белый мускус NO. 01 — ощущение свежего белья и ночного воздуха.'
+      },
+      'night-calm': {
+        perfumeId: 'papier-brule',
+        match: '96%',
+        reason: 'Тёплый сандал и папирус NO. 02 звучат особенно интимно и глубоко в поздние часы.'
+      },
+      'night-wood': {
+        perfumeId: 'cedre-blanc',
+        match: '98%',
+        reason: 'Гваяковое дерево, сухая амбра и замша в NO. 04 раскрываются ночью максимально плотно и бархатисто.'
+      },
+      'night-spice': {
+        perfumeId: 'cedre-blanc',
+        match: '96%',
+        reason: 'Смолистый кипарис, гваяк и тёплая амбра в высокой концентрации Extrait (26%) формируют насыщенный ночной шлейф.'
+      }
+    };
+
+    // Состояние приложения
+    let activePerfumeId = perfumes[0].id;
+    let selectedTime = 'morning';
+    let selectedMood = 'fresh';
+    let sampleSet = ['verre-the', 'papier-brule']; // Предзаполненные 2 пробника для наглядности
+    let orderFormat = 'set'; // 'set' | 'bottle'
+    let selectedBottleId = perfumes[0].id;
+
+    // Вспомогательное экранирование HTML
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getPerfumeById(id) {
+      return perfumes.find((p) => p.id === id) || perfumes[0];
+    }
+
+    // Показ всплывающего уведомления
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+      banner.classList.remove('opacity-0', 'translate-y-4');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    // 1. Рендер вкладок коллекции
+    function renderPerfumeTabs() {
+      const container = document.getElementById('perfumeTabs');
+      container.innerHTML = perfumes
+        .map((p) => {
+          const isActive = p.id === activePerfumeId;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-perfume-id="${p.id}"
+              class="perfume-tab-btn rounded-xl border p-4 text-left transition-all ${
+                isActive
+                  ? 'border-ink bg-ink text-paper shadow-sm'
+                  : 'border-ink/15 bg-vellum/80 text-ink hover:border-brass'
+              }"
+            >
+              <div class="flex items-center justify-between font-mono text-[11px] ${
+                isActive ? 'text-brassLight' : 'text-brass'
+              }">
+                <span>${escapeHtml(p.code)}</span>
+                <span>${escapeHtml(p.concentration.split('·')[1] || '')}</span>
+              </div>
+              <div class="mt-1.5 font-serif text-xl font-semibold tracking-wide">
+                ${escapeHtml(p.name)}
+              </div>
+              <div class="mt-1 line-clamp-1 text-xs ${isActive ? 'text-paper/75' : 'text-ash'}">
+                ${escapeHtml(p.subtitle)}
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.perfume-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-perfume-id');
+          if (id && id !== activePerfumeId) {
+            activePerfumeId = id;
+            renderPerfumeTabs();
+            renderFormulaCard(true);
+          }
+        });
+      });
+    }
+
+    // 2. Рендер карточки формулы и интерактивной пирамиды нот
+    function renderFormulaCard(animate = false) {
+      const perfume = getPerfumeById(activePerfumeId);
+      const card = document.getElementById('formulaCard');
+
+      if (animate) {
+        card.classList.remove('fade-swap');
+        void card.offsetWidth;
+        card.classList.add('fade-swap');
+      }
+
+      document.getElementById('formulaCode').textContent = perfume.fullCode;
+      document.getElementById('formulaConcentration').textContent = perfume.concentration;
+      document.getElementById('formulaName').textContent = perfume.name;
+      document.getElementById('formulaSubtitle').textContent = perfume.subtitle;
+      document.getElementById('formulaDesc').textContent = perfume.description;
+      document.getElementById('formulaLongevity').textContent = perfume.longevity;
+      document.getElementById('formulaSillage').textContent = perfume.sillage;
+      document.getElementById('formulaBatch').textContent = perfume.batch;
+      document.getElementById('formulaPrices').textContent = `${perfume.samplePrice.toLocaleString('ru-RU')} ₽ / ${perfume.bottlePrice.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('bottleBtnPrice').textContent = `· ${perfume.bottlePrice.toLocaleString('ru-RU')} ₽`;
+
+      renderTierNotes('topNotesContainer', perfume.pyramid.top, 'Верхняя нота', 0);
+      renderTierNotes('heartNotesContainer', perfume.pyramid.heart, 'Нота сердца', -1);
+      renderTierNotes('baseNotesContainer', perfume.pyramid.base, 'Базовая нота', -1);
+
+      // По умолчанию подсвечиваем первую верхнюю ноту
+      const firstNote = perfume.pyramid.top[0];
+      updateNoteInspector(firstNote.name, 'Верхняя нота', firstNote.role);
+    }
+
+    function renderTierNotes(containerId, notesArray, tierLabel, defaultActiveIndex) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = notesArray
+        .map((note, idx) => {
+          const isSelected = idx === defaultActiveIndex;
+          return `
+            <button
+              type="button"
+              data-note-name="${escapeHtml(note.name)}"
+              data-note-tier="${escapeHtml(tierLabel)}"
+              data-note-role="${escapeHtml(note.role)}"
+              class="note-chip rounded-full border px-4 py-2 text-xs font-medium transition-all ${
+                isSelected
+                  ? 'border-brass bg-brass text-paper'
+                  : 'border-ink/20 bg-vellum/75 text-ink hover:border-brass hover:text-brass'
+              }"
+            >
+              ${escapeHtml(note.name)}
+            </button>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.note-chip').forEach((chip) => {
+        const activateNote = () => {
+          document.querySelectorAll('.note-chip').forEach((c) => {
+            c.classList.remove('border-brass', 'bg-brass', 'text-paper');
+            c.classList.add('border-ink/20', 'bg-vellum/75', 'text-ink');
+          });
+          chip.classList.remove('border-ink/20', 'bg-vellum/75', 'text-ink');
+          chip.classList.add('border-brass', 'bg-brass', 'text-paper');
+
+          updateNoteInspector(
+            chip.getAttribute('data-note-name'),
+            chip.getAttribute('data-note-tier'),
+            chip.getAttribute('data-note-role')
+          );
+        };
+
+        chip.addEventListener('click', activateNote);
+        chip.addEventListener('mouseenter', activateNote);
+      });
+    }
+
+    function updateNoteInspector(name, tier, role) {
+      document.getElementById('inspectorNoteTitle').textContent = name;
+      document.getElementById('inspectorNoteTier').textContent = tier;
+      document.getElementById('inspectorNoteRole').textContent = role;
+    }
+
+    // 3. Интерактивный подбор аромата под время суток и настроение
+    function updateRecommendation() {
+      const key = `${selectedTime}-${selectedMood}`;
+      const rec = recommendationMatrix[key] || recommendationMatrix['morning-fresh'];
+      const perfume = getPerfumeById(rec.perfumeId);
+
+      document.getElementById('matchScore').textContent = `Совпадение ${rec.match}`;
+      document.getElementById('recCode').textContent = perfume.fullCode;
+      document.getElementById('recTitle').textContent = perfume.name;
+      document.getElementById('recSubtitle').textContent = perfume.subtitle;
+      document.getElementById('recReason').textContent = rec.reason;
+
+      const allKeyNotes = [
+        ...perfume.pyramid.top.slice(0, 1),
+        ...perfume.pyramid.heart.slice(0, 1),
+        ...perfume.pyramid.base.slice(0, 1)
+      ];
+
+      document.getElementById('recKeyNotes').innerHTML = allKeyNotes
+        .map(
+          (n) =>
+            `<span class="rounded-full border border-ink/15 bg-vellum px-3 py-1 font-mono text-[11px] text-ink">${escapeHtml(
+              n.name
+            )}</span>`
+        )
+        .join('');
+
+      document.getElementById('goToRecommendedBtn').setAttribute('data-target-id', perfume.id);
+      document.getElementById('addRecommendedSampleBtn').setAttribute('data-target-id', perfume.id);
+    }
+
+    // Обработчики кнопок фильтрации времени и настроения
+    document.querySelectorAll('.time-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedTime = btn.getAttribute('data-time');
+        document.querySelectorAll('.time-pill').forEach((b) => {
+          const active = b.getAttribute('data-time') === selectedTime;
+          b.className = active
+            ? 'time-pill rounded-xl border border-ink bg-ink px-3.5 py-3 text-xs font-medium text-paper transition-all'
+            : 'time-pill rounded-xl border border-ink/20 bg-vellum/70 px-3.5 py-3 text-xs font-medium text-ink transition-all hover:border-brass';
+        });
+        updateRecommendation();
+      });
+    });
+
+    document.querySelectorAll('.mood-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedMood = btn.getAttribute('data-mood');
+        document.querySelectorAll('.mood-pill').forEach((b) => {
+          const active = b.getAttribute('data-mood') === selectedMood;
+          const descSpan = b.querySelector('span:last-child');
+          if (active) {
+            b.className = 'mood-pill rounded-xl border border-ink bg-ink px-4 py-3.5 text-left text-xs font-medium text-paper transition-all';
+            if (descSpan) descSpan.className = 'mt-0.5 block opacity-75';
+          } else {
+            b.className = 'mood-pill rounded-xl border border-ink/20 bg-vellum/70 px-4 py-3.5 text-left text-xs font-medium text-ink transition-all hover:border-brass';
+            if (descSpan) descSpan.className = 'mt-0.5 block text-ash';
+          }
+        });
+        updateRecommendation();
+      });
+    });
+
+    document.getElementById('goToRecommendedBtn').addEventListener('click', (e) => {
+      const targetId = e.currentTarget.getAttribute('data-target-id');
+      if (targetId) {
+        activePerfumeId = targetId;
+        renderPerfumeTabs();
+        renderFormulaCard(true);
+        document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('addRecommendedSampleBtn').addEventListener('click', (e) => {
+      const targetId = e.currentTarget.getAttribute('data-target-id');
+      if (targetId) {
+        addSampleToSet(targetId);
+      }
+    });
+
+    // 4. Управление Discovery Set (набором из 3 сэмплов) и формой заказа
+    function addSampleToSet(perfumeId) {
+      const perfume = getPerfumeById(perfumeId);
+      if (sampleSet.length >= 3) {
+        sampleSet.shift();
+      }
+      sampleSet.push(perfume.id);
+      orderFormat = 'set';
+      syncOrderUI();
+      showToast(`${perfume.code} ${perfume.name} добавлен в сет (2 мл)`);
+    }
+
+    function removeSampleAt(index) {
+      sampleSet.splice(index, 1);
+      syncOrderUI();
+    }
+
+    function syncOrderUI() {
+      // Обновляем индикатор в шапке
+      document.getElementById('cartBadge').textContent = String(sampleSet.length);
+
+      // Кнопки выбора формата
+      const formatSetBtn = document.getElementById('formatSetBtn');
+      const formatBottleBtn = document.getElementById('formatBottleBtn');
+      const discoveryConfig = document.getElementById('discoverySetConfigurator');
+      const bottleConfig = document.getElementById('fullBottleConfigurator');
+      const selectedBottle = getPerfumeById(selectedBottleId);
+
+      document.getElementById('formatBottlePriceLabel').textContent = `${selectedBottle.bottlePrice.toLocaleString('ru-RU')} ₽`;
+
+      if (orderFormat === 'set') {
+        formatSetBtn.className = 'rounded-xl border border-ink bg-ink p-4 text-left text-paper transition-all';
+        formatBottleBtn.className = 'rounded-xl border border-ink/20 bg-paper p-4 text-left text-ink transition-all hover:border-brass';
+        discoveryConfig.classList.remove('hidden');
+        bottleConfig.classList.add('hidden');
+        document.getElementById('orderSummaryLabel').textContent = `Discovery Set (${sampleSet.length} из 3 × 2 мл)`;
+        document.getElementById('orderTotalPrice').textContent = '2 600 ₽';
+      } else {
+        formatBottleBtn.className = 'rounded-xl border border-ink bg-ink p-4 text-left text-paper transition-all';
+        formatSetBtn.className = 'rounded-xl border border-ink/20 bg-paper p-4 text-left text-ink transition-all hover:border-brass';
+        discoveryConfig.classList.add('hidden');
+        bottleConfig.classList.remove('hidden');
+        document.getElementById('orderSummaryLabel').textContent = `Флакон 50 мл · ${selectedBottle.code} ${selectedBottle.name}`;
+        document.getElementById('orderTotalPrice').textContent = `${selectedBottle.bottlePrice.toLocaleString('ru-RU')} ₽`;
+      }
+
+      // Счётчик и 3 слота в конструкторе
+      document.getElementById('setCountText').textContent = String(sampleSet.length);
+      const slotsContainer = document.getElementById('setSlotsContainer');
+      const drawerSlotsList = document.getElementById('drawerSlotsList');
+
+      let slotsHtml = '';
+      let drawerHtml = '';
+
+      for (let i = 0; i < 3; i++) {
+        const itemId = sampleSet[i];
+        if (itemId) {
+          const p = getPerfumeById(itemId);
+          slotsHtml += `
+            <div class="flex flex-col justify-between rounded-xl border border-ink/25 bg-paper p-3">
+              <div>
+                <div class="flex items-center justify-between font-mono text-[10px] text-brass">
+                  <span>СЛОТ 0${i + 1}</span>
+                  <button type="button" data-remove-idx="${i}" class="remove-slot-btn text-ash hover:text-ink" aria-label="Удалить пробник">✕</button>
+                </div>
+                <div class="mt-1 font-serif text-base font-semibold text-ink">${escapeHtml(p.name)}</div>
+              </div>
+              <div class="mt-2 font-mono text-[10px] text-ash">${escapeHtml(p.code)} · 2 ML</div>
+            </div>
+          `;
+
+          drawerHtml += `
+            <div class="flex items-center justify-between rounded-xl border border-ink/15 bg-vellum p-3.5">
+              <div>
+                <div class="font-mono text-[10px] text-brass">ФИОЛКА 0${i + 1} · ${escapeHtml(p.code)}</div>
+                <div class="font-serif text-lg font-semibold text-ink">${escapeHtml(p.name)}</div>
+                <div class="text-xs text-ash">2 мл · Спрей-атомайзер</div>
+              </div>
+              <button
+                type="button"
+                data-remove-idx="${i}"
+                class="remove-slot-btn rounded-full border border-ink/20 bg-paper px-3 py-1 font-mono text-[11px] text-ash hover:border-ink hover:text-ink"
+              >
+                Убрать
+              </button>
+            </div>
+          `;
+        } else {
+          slotsHtml += `
+            <div class="flex flex-col justify-between rounded-xl border border-dashed border-ink/25 bg-paper/50 p-3">
+              <div class="font-mono text-[10px] text-ash">СЛОТ 0${i + 1}</div>
+              <div class="my-2 text-xs text-ash/80">Пустая фиолка</div>
+              <div class="font-mono text-[10px] text-brass">+ 2 ML</div>
+            </div>
+          `;
+
+          drawerHtml += `
+            <div class="flex items-center justify-between rounded-xl border border-dashed border-ink/20 bg-paper p-3.5">
+              <div>
+                <div class="font-mono text-[10px] text-ash">ФИОЛКА 0${i + 1}</div>
+                <div class="text-xs text-ash">Свободный слот в пенале</div>
+              </div>
+              <span class="font-mono text-[11px] text-brass">2 мл</span>
+            </div>
+          `;
+        }
+      }
+
+      slotsContainer.innerHTML = slotsHtml;
+      drawerSlotsList.innerHTML = drawerHtml;
+
+      document.querySelectorAll('.remove-slot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-remove-idx'));
+          removeSampleAt(idx);
+        });
+      });
+
+      // Кнопки быстрого добавления пробников в конструкторе
+      document.getElementById('quickAddSampleList').innerHTML = perfumes
+        .map(
+          (p) => `
+            <button
+              type="button"
+              data-quick-id="${p.id}"
+              class="quick-add-btn rounded-full border border-ink/20 bg-paper px-3 py-1.5 font-mono text-[11px] text-ink transition-colors hover:border-brass hover:text-brass"
+            >
+              + ${escapeHtml(p.code)} ${escapeHtml(p.name)}
+            </button>
+          `
+        )
+        .join('');
+
+      document.querySelectorAll('.quick-add-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          addSampleToSet(btn.getAttribute('data-quick-id'));
+        });
+      });
+
+      // Список выбора флакона 50 мл
+      document.getElementById('bottleChoiceList').innerHTML = perfumes
+        .map((p) => {
+          const isCurrent = p.id === selectedBottleId;
+          return `
+            <button
+              type="button"
+              data-bottle-id="${p.id}"
+              class="bottle-choice-btn rounded-xl border p-3.5 text-left transition-all ${
+                isCurrent
+                  ? 'border-brass bg-paper ring-1 ring-brass'
+                  : 'border-ink/15 bg-paper/70 hover:border-brass'
+              }"
+            >
+              <div class="flex items-center justify-between font-mono text-[10px] text-brass">
+                <span>${escapeHtml(p.code)}</span>
+                <span>${p.bottlePrice.toLocaleString('ru-RU')} ₽</span>
+              </div>
+              <div class="mt-1 font-serif text-lg font-semibold text-ink">${escapeHtml(p.name)}</div>
+            </button>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.bottle-choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedBottleId = btn.getAttribute('data-bottle-id');
+          syncOrderUI();
+        });
+      });
+    }
+
+    // Кнопки на карточке пирамиды
+    document.getElementById('addSampleBtn').addEventListener('click', () => {
+      addSampleToSet(activePerfumeId);
+    });
+
+    document.getElementById('selectBottleBtn').addEventListener('click', () => {
+      selectedBottleId = activePerfumeId;
+      orderFormat = 'bottle';
+      syncOrderUI();
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Выбран флакон 50 мл: ${getPerfumeById(activePerfumeId).name}`);
+    });
+
+    // Переключение формата в конструкторе
+    document.getElementById('formatSetBtn').addEventListener('click', () => {
+      orderFormat = 'set';
+      syncOrderUI();
+    });
+
+    document.getElementById('formatBottleBtn').addEventListener('click', () => {
+      orderFormat = 'bottle';
+      syncOrderUI();
+    });
+
+    document.getElementById('fillDefaultSetBtn').addEventListener('click', () => {
+      sampleSet = ['verre-the', 'papier-brule', 'cedre-blanc'];
+      syncOrderUI();
+      showToast('Сет заполнен тремя ключевыми формулами');
+    });
+
+    // Валидация формы заказа и генерация лабораторной квитанции
+    const labOrderForm = document.getElementById('labOrderForm');
+    const receiptCard = document.getElementById('receiptCard');
+
+    labOrderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nameInput = document.getElementById('customerName');
+      const contactInput = document.getElementById('customerContact');
+      const noteInput = document.getElementById('customerNote');
+
+      const errName = document.getElementById('errCustomerName');
+      const errContact = document.getElementById('errCustomerContact');
+      const errSet = document.getElementById('errSetIncomplete');
+
+      const nameVal = nameInput.value.trim();
+      const contactVal = contactInput.value.trim();
+      const noteVal = noteInput.value.trim();
+
+      const validName = nameVal.length >= 2;
+      const validContact =
+        /^@?[a-zA-Z0-9_]{4,32}$/.test(contactVal) ||
+        /^\+?[0-9\s\-()]{7,18}$/.test(contactVal) ||
+        /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contactVal);
+      const validSet = orderFormat === 'bottle' || sampleSet.length === 3;
+
+      errName.classList.toggle('hidden', validName);
+      errContact.classList.toggle('hidden', validContact);
+      errSet.classList.toggle('hidden', validSet);
+
+      if (!validName || !validContact || !validSet) {
+        return;
+      }
+
+      // Формируем данные квитанции
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('receiptNumber').textContent = `РЕЦЕПТ № AK-${randomNum}`;
+      document.getElementById('receiptName').textContent = nameVal;
+      document.getElementById('receiptContact').textContent = contactVal;
+
+      const itemsList = document.getElementById('receiptItems');
+      if (orderFormat === 'set') {
+        document.getElementById('receiptFormat').textContent = 'Discovery Set (3 × 2 мл)';
+        itemsList.innerHTML = sampleSet
+          .map((id, idx) => {
+            const p = getPerfumeById(id);
+            return `<li>0${idx + 1}. ${escapeHtml(p.code)} — ${escapeHtml(p.name)} (2 мл)</li>`;
+          })
+          .join('');
+        document.getElementById('receiptTotal').textContent = '2 600 ₽';
+      } else {
+        const bottle = getPerfumeById(selectedBottleId);
+        document.getElementById('receiptFormat').textContent = 'Аптекарский флакон 50 мл';
+        itemsList.innerHTML = `
+          <li>01. ${escapeHtml(bottle.code)} — ${escapeHtml(bottle.name)} (50 мл)</li>
+          <li>02. Комплиментарный сэмпл лаборатории (2 мл)</li>
+        `;
+        document.getElementById('receiptTotal').textContent = `${bottle.bottlePrice.toLocaleString('ru-RU')} ₽`;
+      }
+
+      const noteRow = document.getElementById('receiptNoteRow');
+      if (noteVal) {
+        document.getElementById('receiptNote').textContent = noteVal;
+        noteRow.classList.remove('hidden');
+      } else {
+        noteRow.classList.add('hidden');
+      }
+
+      labOrderForm.classList.add('hidden');
+      receiptCard.classList.remove('hidden');
+      receiptCard.classList.add('fade-swap');
+    });
+
+    document.getElementById('newReceiptBtn').addEventListener('click', () => {
+      labOrderForm.reset();
+      receiptCard.classList.add('hidden');
+      labOrderForm.classList.remove('hidden');
+    });
+
+    // Выдвижная панель набора пробников (Drawer)
+    const sampleDrawer = document.getElementById('sampleDrawer');
+    const openDrawerBtn = document.getElementById('openDrawerBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const drawerProceedBtn = document.getElementById('drawerProceedBtn');
+
+    function openDrawer() {
+      sampleDrawer.classList.remove('hidden');
+      sampleDrawer.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      sampleDrawer.classList.add('hidden');
+      sampleDrawer.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    openDrawerBtn.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerProceedBtn.addEventListener('click', closeDrawer);
+
+    sampleDrawer.addEventListener('click', (e) => {
+      if (e.target === sampleDrawer) closeDrawer();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !sampleDrawer.classList.contains('hidden')) {
+        closeDrawer();
+      }
+    });
+
+    // Мобильное меню
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const iconOpen = document.getElementById('iconOpen');
+    const iconClose = document.getElementById('iconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      mobileMenuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.classList.toggle('hidden', expanded);
+      iconOpen.classList.toggle('hidden', !expanded);
+      iconClose.classList.toggle('hidden', expanded);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Первичная инициализация интерфейса
+    renderPerfumeTabs();
+    renderFormulaCard(false);
+    updateRecommendation();
+    syncOrderUI();
+  </script>
+</body>
+</html>
+```
